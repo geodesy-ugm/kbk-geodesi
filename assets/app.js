@@ -1351,6 +1351,25 @@ for (const l of LANGS) Object.assign(I18N[l], I18N_NEW[l] || {});
 // site_texts "hero.title" dan "hero.subtitle".
 const I18N_BENTO = {
   id: {
+    search: "Cari",
+    searchPh: "Cari riset, proyek, dosen, alat, mitra…",
+    searchHero: "Cari riset, dosen, atau alat…",
+    sAll: "Semua",
+    sPeople: "Dosen",
+    sLab: "Laboratorium",
+    sFacility: "Fasilitas",
+    sPartner: "Mitra",
+    sSuggest: "Coba cari",
+    sRecent: "Pencarian terakhir",
+    sClear: "Hapus",
+    sNoTip: "Coba kata lain, ejaan berbeda, atau bahasa Inggris.",
+    sHint: "↑↓ pilih · Enter buka · Esc tutup",
+    sChair: "Ketua KBK",
+    sHead: "Kepala Lab",
+    sMember: "Anggota",
+    sNone: (q) => `Tidak ada hasil untuk “${q}”`,
+    sCount: (n) => `${n} hasil`,
+    sSeeAll: (n) => `Lihat semua ${n}`,
     orgEyebrow: "Organisasi",
     orgTitle: "Struktur Organisasi KBK Geodesi",
     orgPeople: "Dosen",
@@ -1368,6 +1387,25 @@ const I18N_BENTO = {
     themeToggle: "Ganti mode gelap / terang",
   },
   en: {
+    search: "Search",
+    searchPh: "Search research, projects, lecturers, equipment, partners…",
+    searchHero: "Search research, lecturers, or equipment…",
+    sAll: "All",
+    sPeople: "Lecturers",
+    sLab: "Laboratories",
+    sFacility: "Facilities",
+    sPartner: "Partners",
+    sSuggest: "Try searching",
+    sRecent: "Recent searches",
+    sClear: "Clear",
+    sNoTip: "Try another word, a different spelling, or Indonesian.",
+    sHint: "↑↓ select · Enter open · Esc close",
+    sChair: "Head of KBK",
+    sHead: "Head of Lab",
+    sMember: "Member",
+    sNone: (q) => `No results for “${q}”`,
+    sCount: (n) => `${n} result${n === 1 ? "" : "s"}`,
+    sSeeAll: (n) => `See all ${n}`,
     orgEyebrow: "Organization",
     orgTitle: "KBK Geodesi Organizational Structure",
     orgPeople: "Lecturers",
@@ -1385,6 +1423,25 @@ const I18N_BENTO = {
     themeToggle: "Toggle dark / light mode",
   },
   zh: {
+    search: "搜索",
+    searchPh: "搜索研究、项目、教师、设备、合作伙伴…",
+    searchHero: "搜索研究、教师或设备…",
+    sAll: "全部",
+    sPeople: "教师",
+    sLab: "实验室",
+    sFacility: "设施",
+    sPartner: "合作伙伴",
+    sSuggest: "试试搜索",
+    sRecent: "最近搜索",
+    sClear: "清除",
+    sNoTip: "请尝试其他关键词、不同拼写，或使用英文/印尼文。",
+    sHint: "↑↓ 选择 · Enter 打开 · Esc 关闭",
+    sChair: "KBK 负责人",
+    sHead: "实验室主任",
+    sMember: "成员",
+    sNone: (q) => `没有找到“${q}”的结果`,
+    sCount: (n) => `${n} 条结果`,
+    sSeeAll: (n) => `查看全部 ${n} 条`,
     orgEyebrow: "组织",
     orgTitle: "KBK Geodesi 组织结构",
     orgPeople: "教师",
@@ -1402,6 +1459,25 @@ const I18N_BENTO = {
     themeToggle: "切换深色 / 浅色模式",
   },
   ja: {
+    search: "検索",
+    searchPh: "研究、プロジェクト、教員、機器、パートナーを検索…",
+    searchHero: "研究・教員・機器を検索…",
+    sAll: "すべて",
+    sPeople: "教員",
+    sLab: "研究室",
+    sFacility: "設備",
+    sPartner: "パートナー",
+    sSuggest: "検索例",
+    sRecent: "最近の検索",
+    sClear: "消去",
+    sNoTip: "別の語句やつづり、英語・インドネシア語でお試しください。",
+    sHint: "↑↓ 選択 · Enter 開く · Esc 閉じる",
+    sChair: "KBK代表",
+    sHead: "研究室長",
+    sMember: "メンバー",
+    sNone: (q) => `「${q}」の検索結果はありません`,
+    sCount: (n) => `${n} 件`,
+    sSeeAll: (n) => `${n} 件すべて表示`,
     orgEyebrow: "組織",
     orgTitle: "KBK Geodesi 組織図",
     orgPeople: "教員",
@@ -2075,6 +2151,11 @@ function renderNav() {
     tb.title = T().themeToggle;
     tb.setAttribute("aria-label", T().themeToggle);
   }
+  const sb = document.getElementById("search-btn");
+  if (sb) {
+    sb.title = `${T().search} (${IS_MAC ? "⌘" : "Ctrl"}+K)`;
+    sb.setAttribute("aria-label", T().search);
+  }
 }
 
 function renderBanner() {
@@ -2594,7 +2675,12 @@ function renderHome() {
               <div class="relative"><span class="sticker"><i class="fa-solid fa-location-dot" aria-hidden="true"></i>${esc(L.heroPlace)}</span></div>
               <h1 class="hero-title relative">${heroTitle}</h1>
               <p class="hero-sub relative">${esc(heroSub)}</p>
-              <div class="relative flex flex-wrap gap-3 mt-7 mb-[84px] sm:mb-[128px]">
+              <button type="button" class="hero-search relative" data-search-open>
+                  <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                  <span class="truncate">${esc(L.searchHero)}</span>
+                  <kbd class="hero-search-kbd" aria-hidden="true">${IS_MAC ? "⌘" : "Ctrl"} K</kbd>
+              </button>
+              <div class="relative flex flex-wrap gap-3 mt-5 mb-[84px] sm:mb-[128px]">
                   <button type="button" data-tab="profile" class="btn-gold">${esc(L.ctaProfile)}<i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></button>
                   <button type="button" data-tab="fasilitas" class="btn-ghost">${esc(L.ctaFacility)}</button>
               </div>
@@ -2888,7 +2974,7 @@ function renderOrganization() {
   const chairTile = chair
     ? `
       <a href="${esc(chair.profileUrl)}" target="_blank" rel="noopener noreferrer"
-         class="tile tile-navy tile-link org-chair">
+         class="tile tile-navy tile-link org-chair" data-person="${esc(split(chair.name)[0])}">
           <div class="absolute inset-0 opacity-[.13] pointer-events-none">${contourSVG({ w: 800, h: 300, cx: 0.92, cy: 0.5, rings: 9, seed: 0.6 })}</div>
           <span class="tile-arrow" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
           <div class="org-chair-photo">${avatar(chair, "org-photo org-photo-xl")}</div>
@@ -2922,7 +3008,7 @@ function renderOrganization() {
       .join("");
     const head = lab.head
       ? `
-          <a href="${esc(lab.head.profileUrl)}" target="_blank" rel="noopener noreferrer" class="org-head">
+          <a href="${esc(lab.head.profileUrl)}" target="_blank" rel="noopener noreferrer" class="org-head" data-person="${esc(split(lab.head.name)[0])}">
               ${avatar(lab.head, "org-photo org-photo-lg")}
               <div class="min-w-0">
                   <span class="org-role"><i class="fa-solid fa-star" aria-hidden="true"></i>${esc(L.head)}</span>
@@ -2935,7 +3021,7 @@ function renderOrganization() {
       .map(
         (m) => `
           <li>
-              <a href="${esc(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="member-row org-member">
+              <a href="${esc(m.profileUrl)}" target="_blank" rel="noopener noreferrer" class="member-row org-member" data-person="${esc(split(m.name)[0])}">
                   ${avatar(m, "org-photo org-photo-sm")}
                   <div class="min-w-0 flex-1">
                       ${nameBlock(m, "org-name-sm")}
@@ -2947,7 +3033,7 @@ function renderOrganization() {
       )
       .join("");
     return `
-      <section class="org-lab" data-accent="${acc}">
+      <section class="org-lab" data-accent="${acc}" data-lab-index="${i}">
           <header class="org-lab-head tile-${acc}">
               <span class="org-lab-num tabular">${pad2(i + 1)}</span>
               <h3 class="org-lab-name">${esc(pick(lab, "labName"))}</h3>
@@ -3750,7 +3836,7 @@ function renderPortfolio() {
           ${list
             .map(
               (p, i) => `
-              <article class="pf-card bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <article class="pf-card bg-white border border-slate-200 rounded-2xl overflow-hidden" data-pf-id="${esc(p.id)}">
                   <div class="h-1 bg-[#F2A900]"></div>
                   <div class="p-6 sm:p-8">
                       <div class="flex items-center gap-3 text-xs font-bold">
@@ -4039,6 +4125,443 @@ function setLanguage(l) {
   } catch (_e) {}
   localizeActivities();
   renderAll();
+  if (SEARCH.open) {
+    SEARCH.index = null;
+    renderSearch();
+  }
+}
+
+// =====================================================================
+// 13. Pencarian (Ctrl/⌘+K atau "/")
+// =====================================================================
+const IS_MAC = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+const SEARCH = { open: false, q: "", type: "all", flat: [], active: 0, index: null, lastFocus: null, timer: 0 };
+const SEARCH_SUGGEST = ["GNSS", "InSAR", "Hidrografi", "Deformasi", "LiDAR", "Geoid", "CORS", "Batimetri"];
+const SEARCH_ICON = {
+  project: "fa-solid fa-diagram-project",
+  research: "fa-solid fa-flask",
+  pengabdian: "fa-solid fa-hand-holding-heart",
+  portfolio: "fa-solid fa-briefcase",
+  people: "fa-solid fa-user",
+  lab: "fa-solid fa-flask-vial",
+  facility: "fa-solid fa-toolbox",
+  partner: "fa-solid fa-handshake",
+};
+const SEARCH_ORDER = ["project", "research", "pengabdian", "portfolio", "people", "lab", "facility", "partner"];
+
+const normText = (v) =>
+  String(v ?? "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "");
+const allLangs = (o) => (o && typeof o === "object" ? Object.values(o).filter((x) => typeof x === "string").join(" ") : o || "");
+
+function searchTypeLabel(type) {
+  const L = T();
+  const tab = TABS.find((t) => t.id === (type === "portfolio" ? "portofolio" : type));
+  if (tab) return tx(tab.label);
+  return { all: L.sAll, people: L.sPeople, lab: L.sLab, facility: L.sFacility, partner: L.sPartner }[type] || type;
+}
+
+function buildSearchIndex() {
+  const L = T();
+  const out = [];
+  const add = (o) => out.push({ ...o, titleN: normText(o.title), hay: normText(o.hay) });
+  const rawById = new Map((state.rawActivities || []).map((r) => [r.id, r]));
+
+  for (const it of DATA_TABS.flatMap(allItemsOf)) {
+    const raw = rawById.get(it.id);
+    add({
+      type: it._tab,
+      title: it.title,
+      sub: [it.yearLabel || it.year, it.author, it.venue].filter(Boolean).join(" · "),
+      year: Number(it.year) || 0,
+      item: it,
+      hay: [it.title, it.author, it.venue, it.yearLabel, it.abstract, raw && allLangs(raw.title), raw && allLangs(raw.venue), raw && allLangs(raw.abstract)].join(" "),
+    });
+  }
+  for (const p of state.portfolios || [])
+    add({
+      type: "portfolio",
+      title: tx(p.unit),
+      sub: [p.period, p.lead_name].filter(Boolean).join(" · "),
+      id: p.id,
+      hay: [allLangs(p.unit), p.lead_name, p.period, allLangs(p.theme), allLangs(p.projects), allLangs(p.outputs), allLangs(p.partners)].join(" "),
+    });
+
+  const split = (n) => String(n || "").split(",")[0].trim();
+  const seen = new Set();
+  const person = (p, role, lab) =>
+    p &&
+    !seen.has(split(p.name)) &&
+    seen.add(split(p.name)) &&
+    add({
+      type: "people",
+      title: split(p.name),
+      sub: [role, lab ? pick(lab, "labName") : "", pick(p, "focus")].filter(Boolean).join(" · "),
+      key: split(p.name),
+      photo: p,
+      hay: [p.name, pick(p, "focus"), p.focus_id, p.focus_en, lab ? pick(lab, "labName") : ""].join(" "),
+    });
+  person(ORGANIZATION_DATA.chair, L.sChair, null);
+  ORGANIZATION_DATA.labs.forEach((lab, i) => {
+    add({
+      type: "lab",
+      title: pick(lab, "labName"),
+      sub: EXPERTISE_AREAS[i] ? tx(EXPERTISE_AREAS[i]) : "",
+      idx: i,
+      hay: [lab.labName_id, lab.labName_en, pick(lab, "labName"), allLangs(EXPERTISE_AREAS[i]), allLangs(EXPERTISE_DESC[i]), pick(lab, "labDesc")].join(" "),
+    });
+    person(lab.head, L.sHead, lab);
+    (lab.members || []).forEach((m) => person(m, L.sMember, lab));
+  });
+
+  FACILITIES_DATA.forEach((f, i) =>
+    add({
+      type: "facility",
+      title: facilityTitle(f),
+      sub: pick(f, "desc"),
+      idx: i,
+      icon: f.icon,
+      hay: [f.title, f.title_id, f.title_en, facilityTitle(f), f.desc_id, f.desc_en, pick(f, "desc"), (f.uses_id || []).join(" "), (f.uses_en || []).join(" ")].join(" "),
+    }),
+  );
+  for (const p of ALL_PARTNERS)
+    add({
+      type: "partner",
+      title: p.fullName || p.name,
+      sub: [p.name !== p.fullName ? p.name : "", p.locationLabel].filter(Boolean).join(" · "),
+      id: p.id,
+      hay: [p.name, p.fullName, p.locationLabel, p.country].join(" "),
+    });
+  return out;
+}
+
+function runSearch(q, type) {
+  const toks = normText(q).split(/\s+/).filter(Boolean);
+  if (!toks.length) return [];
+  const idx = (SEARCH.index ||= buildSearchIndex());
+  const res = [];
+  for (const e of idx) {
+    if (type !== "all" && e.type !== type) continue;
+    let score = 0;
+    let ok = true;
+    for (const t of toks) {
+      const at = e.hay.indexOf(t);
+      if (at < 0) {
+        ok = false;
+        break;
+      }
+      const ti = e.titleN.indexOf(t);
+      if (ti === 0) score += 40;
+      else if (ti > 0) score += /[\s\-(/]/.test(e.titleN[ti - 1]) ? 28 : 18;
+      else score += 4;
+    }
+    if (!ok) continue;
+    if (e.titleN === toks.join(" ")) score += 60;
+    res.push({ e, score });
+  }
+  res.sort((a, b) => b.score - a.score || (b.e.year || 0) - (a.e.year || 0) || a.e.title.localeCompare(b.e.title));
+  return res.map((r) => ({ ...r.e, _score: r.score }));
+}
+
+function markText(text, q) {
+  const s = String(text || "");
+  const toks = q
+    .split(/\s+/)
+    .filter((t) => t.length > 0)
+    .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (!toks.length) return esc(s);
+  const re = new RegExp(`(${toks.join("|")})`, "gi");
+  return s
+    .split(re)
+    .map((part, i) => (i % 2 ? `<mark>${esc(part)}</mark>` : esc(part)))
+    .join("");
+}
+
+function recentSearches() {
+  try {
+    return JSON.parse(localStorage.getItem("kbk-recent-search") || "[]").slice(0, 5);
+  } catch (_e) {
+    return [];
+  }
+}
+function rememberSearch(q) {
+  q = q.trim();
+  if (q.length < 2) return;
+  try {
+    const list = [q, ...recentSearches().filter((x) => x.toLowerCase() !== q.toLowerCase())].slice(0, 5);
+    localStorage.setItem("kbk-recent-search", JSON.stringify(list));
+  } catch (_e) {}
+}
+
+function renderSearch() {
+  const L = T();
+  const q = SEARCH.q.trim();
+  const box = document.getElementById("search-results");
+  const filters = document.getElementById("search-filters");
+  const foot = document.getElementById("search-foot");
+  const input = document.getElementById("search-input");
+  if (!box) return;
+  input.placeholder = L.searchPh;
+  input.setAttribute("aria-label", L.search);
+  document.getElementById("search-panel").setAttribute("aria-label", L.search);
+
+  const all = runSearch(q, "all");
+  const counts = {};
+  all.forEach((e) => (counts[e.type] = (counts[e.type] || 0) + 1));
+  const types = ["all", ...SEARCH_ORDER.filter((t) => !q || counts[t])];
+  if (!types.includes(SEARCH.type)) SEARCH.type = "all";
+  filters.innerHTML = types
+    .map((t) => {
+      const n = t === "all" ? all.length : counts[t] || 0;
+      return `<button type="button" class="search-chip${SEARCH.type === t ? " on" : ""}" data-search-type="${t}" aria-pressed="${SEARCH.type === t}">${t !== "all" ? `<i class="${SEARCH_ICON[t]}" aria-hidden="true"></i>` : ""}${esc(searchTypeLabel(t))}${q ? `<span class="n tabular">${n}</span>` : ""}</button>`;
+    })
+    .join("");
+
+  SEARCH.flat = [];
+  if (!q) {
+    const rec = recentSearches();
+    box.innerHTML = `
+        ${rec.length ? `<div class="search-group"><div class="search-group-head"><span>${esc(L.sRecent)}</span><button type="button" class="search-clear" data-search-clear>${esc(L.sClear)}</button></div><div class="search-sugg">${rec.map((r) => `<button type="button" class="search-pill" data-search-q="${esc(r)}"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>${esc(r)}</button>`).join("")}</div></div>` : ""}
+        <div class="search-group"><div class="search-group-head"><span>${esc(L.sSuggest)}</span></div>
+        <div class="search-sugg">${SEARCH_SUGGEST.map((r) => `<button type="button" class="search-pill" data-search-q="${esc(r)}">${esc(r)}</button>`).join("")}</div></div>`;
+    foot.textContent = L.sHint;
+    input.removeAttribute("aria-activedescendant");
+    return;
+  }
+
+  const list = SEARCH.type === "all" ? all : all.filter((e) => e.type === SEARCH.type);
+  if (!list.length) {
+    box.innerHTML = `<div class="search-empty"><div class="search-empty-icon" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></div><p class="font-bold">${esc(L.sNone(q))}</p><p class="text-sm mt-1">${esc(L.sNoTip)}</p></div>`;
+    foot.textContent = L.sHint;
+    input.removeAttribute("aria-activedescendant");
+    return;
+  }
+  // Kelompok dengan kecocokan terbaik tampil paling atas (mis. nama dosen → "Dosen" dulu)
+  const groups = SEARCH_ORDER.map((t) => [t, list.filter((e) => e.type === t)])
+    .filter(([, a]) => a.length)
+    .sort((a, b) => b[1][0]._score - a[1][0]._score || SEARCH_ORDER.indexOf(a[0]) - SEARCH_ORDER.indexOf(b[0]));
+  const perGroup = SEARCH.type === "all" ? 5 : 60;
+  box.innerHTML = groups
+    .map(([t, arr]) => {
+      const shown = arr.slice(0, perGroup);
+      const rows = shown
+        .map((e) => {
+          const k = SEARCH.flat.push(e) - 1;
+          const ic =
+            e.type === "people" && e.photo
+              ? avatar(e.photo, "search-av")
+              : `<span class="search-ic" data-t="${e.type}"><i class="${e.icon || SEARCH_ICON[e.type]}" aria-hidden="true"></i></span>`;
+          return `<button type="button" role="option" id="sr-${k}" class="search-item" data-sidx="${k}" aria-selected="false">
+              ${ic}
+              <span class="min-w-0 flex-1">
+                  <span class="search-title">${markText(e.title, q)}</span>
+                  ${e.sub ? `<span class="search-sub">${markText(e.sub, q)}</span>` : ""}
+              </span>
+              <i class="fa-solid fa-arrow-right search-go" aria-hidden="true"></i>
+          </button>`;
+        })
+        .join("");
+      const more =
+        arr.length > shown.length
+          ? `<button type="button" class="search-more" data-search-type="${t}">${esc(L.sSeeAll(arr.length))}<i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></button>`
+          : "";
+      return `<div class="search-group" role="group" aria-label="${esc(searchTypeLabel(t))}"><div class="search-group-head"><span><i class="${SEARCH_ICON[t]}" aria-hidden="true"></i>${esc(searchTypeLabel(t))}</span><span class="tabular">${arr.length}</span></div>${rows}${more}</div>`;
+    })
+    .join("");
+  foot.textContent = `${L.sCount(list.length)} · ${L.sHint}`;
+  SEARCH.active = Math.min(SEARCH.active, SEARCH.flat.length - 1);
+  setSearchActive(SEARCH.active, false);
+}
+
+function setSearchActive(i, scroll = true) {
+  const n = SEARCH.flat.length;
+  if (!n) return;
+  SEARCH.active = (i + n) % n;
+  document.querySelectorAll("#search-results .search-item").forEach((b) => {
+    const on = Number(b.dataset.sidx) === SEARCH.active;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on);
+    if (on && scroll) b.scrollIntoView({ block: "nearest" });
+  });
+  document.getElementById("search-input").setAttribute("aria-activedescendant", `sr-${SEARCH.active}`);
+}
+
+function openSearch(q = "") {
+  const modal = document.getElementById("search-modal");
+  if (!modal) return;
+  SEARCH.index = null; // dibangun ulang: data & bahasa bisa berubah
+  SEARCH.lastFocus = document.activeElement;
+  SEARCH.open = true;
+  SEARCH.q = q;
+  SEARCH.active = 0;
+  toggleLangMenu(false);
+  closeMobileMenu();
+  closeDetailModal();
+  closeFacility();
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("overflow-hidden");
+  const input = document.getElementById("search-input");
+  input.value = q;
+  renderSearch();
+  // Panel masih dalam animasi muncul: fokuskan sekarang, lalu pastikan lagi sesaat kemudian.
+  void modal.offsetWidth;
+  input.focus();
+  for (const ms of [30, 120, 260])
+    setTimeout(() => {
+      if (SEARCH.open && document.activeElement !== input) input.focus();
+    }, ms);
+}
+
+function closeSearch({ restoreFocus = true } = {}) {
+  const modal = document.getElementById("search-modal");
+  if (!modal || !SEARCH.open) return;
+  SEARCH.open = false;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("overflow-hidden");
+  if (restoreFocus && SEARCH.lastFocus && SEARCH.lastFocus.focus) SEARCH.lastFocus.focus();
+}
+
+function flashTarget(el) {
+  if (!el) return;
+  el.scrollIntoView({ block: "center", behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  el.classList.remove("search-flash");
+  void el.offsetWidth;
+  el.classList.add("search-flash");
+  setTimeout(() => el.classList.remove("search-flash"), 2600);
+}
+
+function activateSearchResult(i) {
+  const e = SEARCH.flat[i];
+  if (!e) return;
+  rememberSearch(SEARCH.q);
+  closeSearch({ restoreFocus: false });
+  const later = (fn) => setTimeout(fn, 60);
+  switch (e.type) {
+    case "project":
+    case "research":
+    case "pengabdian":
+      state.view.search = { highlights: [], sorted: [e.item] };
+      return openDetail("search", "a", 0);
+    case "portfolio":
+      state.pfLead = "";
+      renderPortfolio();
+      switchMainTab("portofolio", { scroll: false });
+      return later(() => {
+        const card = document.querySelector(`[data-pf-id="${CSS.escape(String(e.id))}"]`);
+        const det = card && card.querySelector("details");
+        if (det) det.open = true;
+        flashTarget(card);
+      });
+    case "people":
+      switchMainTab("profile", { scroll: false });
+      return later(() => flashTarget(document.querySelector(`[data-person="${CSS.escape(e.key)}"]`)));
+    case "lab":
+      switchMainTab("profile", { scroll: false });
+      return later(() => flashTarget(document.querySelector(`[data-lab-index="${e.idx}"]`)));
+    case "facility":
+      switchMainTab("fasilitas", { scroll: false });
+      return openFacility(e.idx);
+    case "partner":
+      switchMainTab("profile", { scroll: false });
+      return later(() => {
+        focusPartner(e.id);
+        const map = document.getElementById("map-views");
+        flashTarget(map && (map.closest("section") || map.parentElement));
+      });
+  }
+}
+
+function bindSearch() {
+  const modal = document.getElementById("search-modal");
+  const input = document.getElementById("search-input");
+  if (!modal || !input) return;
+  input.addEventListener("input", () => {
+    clearTimeout(SEARCH.timer);
+    SEARCH.timer = setTimeout(() => {
+      SEARCH.q = input.value;
+      SEARCH.active = 0;
+      renderSearch();
+    }, 80);
+  });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setSearchActive(SEARCH.active + (e.key === "ArrowDown" ? 1 : -1));
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      clearTimeout(SEARCH.timer);
+      if (SEARCH.q !== input.value) {
+        SEARCH.q = input.value;
+        renderSearch();
+      }
+      activateSearchResult(SEARCH.active);
+    }
+  });
+  modal.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-close-search],[data-search-type],[data-search-q],[data-search-clear],[data-sidx]");
+    if (!t) return;
+    if (t.hasAttribute("data-close-search")) return closeSearch();
+    if (t.dataset.searchType) {
+      SEARCH.type = t.dataset.searchType;
+      SEARCH.active = 0;
+      renderSearch();
+      return input.focus();
+    }
+    if (t.dataset.searchQ) {
+      input.value = SEARCH.q = t.dataset.searchQ;
+      SEARCH.active = 0;
+      renderSearch();
+      return input.focus();
+    }
+    if (t.hasAttribute("data-search-clear")) {
+      try {
+        localStorage.removeItem("kbk-recent-search");
+      } catch (_e) {}
+      renderSearch();
+      return input.focus();
+    }
+    if (t.dataset.sidx) activateSearchResult(Number(t.dataset.sidx));
+  });
+  modal.addEventListener("mousemove", (e) => {
+    const b = e.target.closest("[data-sidx]");
+    if (b && Number(b.dataset.sidx) !== SEARCH.active) setSearchActive(Number(b.dataset.sidx), false);
+  });
+  // Fokus tetap di dalam jendela pencarian
+  modal.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const f = [...modal.querySelectorAll("input,button")].filter((x) => x.offsetParent);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#search-btn,[data-search-open]")) openSearch();
+  });
+  document.addEventListener("keydown", (e) => {
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "") || document.activeElement?.isContentEditable;
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      return SEARCH.open ? closeSearch() : openSearch();
+    }
+    if (e.key === "/" && !typing && !SEARCH.open) {
+      e.preventDefault();
+      return openSearch();
+    }
+    if (e.key === "Escape" && SEARCH.open) {
+      e.stopImmediatePropagation();
+      closeSearch();
+    }
+  }, true);
 }
 
 function bindEvents() {
@@ -4223,6 +4746,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   renderAll();
   bindEvents();
+  bindSearch();
   // Gambar yang sudah gagal dimuat sebelum skrip ini berjalan → terapkan cadangan
   document.querySelectorAll("img[data-fallback]").forEach((img) => {
     if (img.complete && img.naturalWidth === 0) img.dispatchEvent(new Event("error"));

@@ -44,6 +44,9 @@
           </a>
           <nav id="nav-desktop" class="hidden xl:flex items-center gap-0.5 mx-auto" aria-label="Navigasi utama"></nav>
           <div class="flex items-center gap-2 ml-auto xl:ml-0 shrink-0">
+            <button type="button" id="search-btn" class="nav-btn" aria-haspopup="dialog" aria-controls="search-modal" aria-label="Cari" title="Cari (Ctrl+K)">
+              <i class="fa-solid fa-magnifying-glass text-[13px]" aria-hidden="true"></i>
+            </button>
             <div class="relative">
               <button type="button" id="lang-btn" class="nav-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" title="Bahasa / Language / 语言 / 言語">
                 <i class="fa-solid fa-globe text-[13px]" aria-hidden="true"></i><span id="lang-current">ID</span>
@@ -341,6 +344,30 @@
     </footer>
 
     <!-- Modal detail -->
+    <div id="search-modal" class="search-modal" aria-hidden="true">
+      <div class="search-backdrop" data-close-search></div>
+      <div id="search-panel" class="search-panel" role="dialog" aria-modal="true" aria-label="Cari">
+        <div class="search-head">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            id="search-input"
+            type="search"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+            role="combobox"
+            aria-expanded="true"
+            aria-controls="search-results"
+            aria-autocomplete="list"
+          />
+          <button type="button" class="search-esc" data-close-search aria-label="Tutup"><span class="hidden sm:inline">Esc</span><i class="fa-solid fa-xmark sm:hidden" aria-hidden="true"></i></button>
+        </div>
+        <div id="search-filters" class="search-filters" role="group"></div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Hasil"></div>
+        <div id="search-foot" class="search-foot" aria-live="polite"></div>
+      </div>
+    </div>
+
     <div id="detail-modal" class="modal" aria-hidden="true">
       <div class="modal-backdrop" data-close-modal></div>
       <div

@@ -19,8 +19,8 @@ Sebelum langkah 1–6 selesai, website tetap berjalan dengan data bawaan.
 2. Di Supabase, buka **Authentication → Sign In / Providers → Google**. Aktifkan, lalu isi Client ID dan Secret.
 3. Masih di halaman **Providers**, **matikan provider Email**. Hanya login Google yang diizinkan, dan database juga menolak login selain Google.
 4. Buka **Authentication → URL Configuration**:
-   - Site URL: `https://mohamadbagas.github.io/kbk-geodesi/`
-   - Redirect URLs: `https://mohamadbagas.github.io/kbk-geodesi/admin/`
+   - Site URL: `https://geodesy-ugm.github.io/kbk-geodesi/`
+   - Redirect URLs: `https://geodesy-ugm.github.io/kbk-geodesi/**`
 5. Buka **Authentication → Hooks → Before User Created**, pilih Postgres function `public.hook_before_user_created`. Dengan hook ini, akun Google yang tidak ada di daftar admin bahkan tidak bisa dibuat.
 
 ## 3. Terjemahan otomatis (Gemini)
@@ -28,7 +28,7 @@ Sebelum langkah 1–6 selesai, website tetap berjalan dengan data bawaan.
    Langganan Gemini Pro/Google AI Pro **tidak** otomatis berlaku untuk API key, karena kuotanya hanya untuk antarmuka AI Studio. API key memakai tier gratis Gemini API, atau tier berbayar jika Cloud Billing diaktifkan. Pelanggan AI Pro dengan Cloud Billing bisa mendapat kredit Cloud bulanan lewat Google Developer Program.
 2. Di Supabase, buka **Edge Functions → Secrets** dan tambahkan:
    - `GEMINI_API_KEY` = kunci dari langkah 1
-   - `ALLOWED_ORIGINS` = `https://mohamadbagas.github.io`
+   - `ALLOWED_ORIGINS` = `https://geodesy-ugm.github.io`
    - (opsional) `GEMINI_MODEL` = nama model. Bawaannya `gemini-flash-latest`, yang selalu menunjuk ke model Flash terbaru. Flash sudah cukup untuk terjemahan; model Pro lebih lambat dan lebih mahal.
 3. Buat fungsi `translate` (Edge Functions → Deploy a new function → Via Editor), tempel isi `supabase/functions/translate/index.ts`, lalu klik Deploy.
    Atau lewat terminal: `npx supabase functions deploy translate`.
@@ -42,7 +42,7 @@ Isi `assets/config.js` dengan nilai dari **Project Settings → API**: Project U
 Kunci ini memang publik. **Jangan pernah** memasukkan kunci `service_role`/`secret` ke repo.
 
 ## 5. Unggah ke GitHub
-Commit semua file, lalu push. Admin panel bisa dibuka di `https://mohamadbagas.github.io/kbk-geodesi/admin/`.
+Commit semua file, lalu push. Admin panel bisa dibuka di `https://geodesy-ugm.github.io/kbk-geodesi/admin/`.
 
 ## 6. Pindahkan data lama dan rapikan
 1. Di admin, buka **Impor Google Sheets** → **Impor**. Data dari keempat Sheet lama akan disalin ke database.
