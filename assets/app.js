@@ -844,6 +844,105 @@ const FACILITIES_DATA = [
 ];
 
 // Workstation lab (jumlah PC per lab) + tautan layanan peminjaman
+
+// Tautan & rekap layanan peminjaman alat lab (Google Form)
+const EQUIPMENT_BOOKING = {
+  url: "http://ugm.id/pinjamlabgeodesi",
+  title: {
+    id: "Peminjaman Alat Laboratorium",
+    en: "Laboratorium Equipment Loan",
+    zh: "实验室仪器借用",
+    ja: "研究室機器の貸出",
+  },
+  total: {
+    id: (u, k) => `${u} unit tersedia dari ${k} jenis alat`,
+    en: (u, k) => `${u} units available across ${k} equipment types`,
+    zh: (u, k) => `共 ${u} 台可用（${k} 类仪器）`,
+    ja: (u, k) => `${k} 種類・計 ${u} 台利用可能`,
+  },
+  cta: {
+    id: "Pinjam Alat",
+    en: "Borrow Equipment",
+    zh: "借用仪器",
+    ja: "機器を借りる",
+  },
+  unit: {
+    id: "Unit",
+    en: "Unit",
+    zh: "台",
+    ja: "台",
+  },
+};
+
+// Rekap alat yang dapat dipinjam (sesuaikan nama, keterangan/lab, dan jumlah unit)
+const LOAN_EQUIPMENT = [
+  {
+    name_id: "Total Station",
+    name_en: "Total Station",
+    name_zh: "全站仪",
+    name_ja: "トータルステーション",
+    detail_id: "Lab Survei Keteknikan",
+    detail_en: "Engineering Survey Lab",
+    detail_zh: "工程测量实验室",
+    detail_ja: "工学測量研究室",
+    count: 5,
+  },
+  {
+    name_id: "Receiver GNSS",
+    name_en: "GNSS Receiver",
+    name_zh: "GNSS 接收机",
+    name_ja: "GNSS受信機",
+    detail_id: "Lab Geodesi, Geometri & Fisis",
+    detail_en: "Geometric & Physical Geodesy Lab",
+    detail_zh: "几何与物理大地测量实验室",
+    detail_ja: "幾何・物理測地学研究室",
+    count: 4,
+  },
+  {
+    name_id: "Terrestrial Laser Scanner",
+    name_en: "Terrestrial Laser Scanner",
+    name_zh: "地面激光扫描仪",
+    name_ja: "地上型レーザースキャナー",
+    detail_id: "Lab Survei Keteknikan",
+    detail_en: "Engineering Survey Lab",
+    detail_zh: "工程测量实验室",
+    detail_ja: "工学測量研究室",
+    count: 2,
+  },
+  {
+    name_id: "SLAM LiDAR",
+    name_en: "SLAM LiDAR",
+    name_zh: "SLAM 激光雷达",
+    name_ja: "SLAM LiDAR",
+    detail_id: "Lab Survei Keteknikan",
+    detail_en: "Engineering Survey Lab",
+    detail_zh: "工程测量实验室",
+    detail_ja: "工学測量研究室",
+    count: 2,
+  },
+  {
+    name_id: "Single Beam Echosounder",
+    name_en: "Single Beam Echosounder",
+    name_zh: "单波束测深仪",
+    name_ja: "シングルビーム音響測深機",
+    detail_id: "Lab Hidrografi",
+    detail_en: "Hydrography Lab",
+    detail_zh: "水文测量实验室",
+    detail_ja: "水路測量研究室",
+    count: 2,
+  },
+  {
+    name_id: "Multibeam Echosounder",
+    name_en: "Multibeam Echosounder",
+    name_zh: "多波束测深仪",
+    name_ja: "マルチビーム音響測深機",
+    detail_id: "Lab Hidrografi",
+    detail_en: "Hydrography Lab",
+    detail_zh: "水文测量实验室",
+    detail_ja: "水路測量研究室",
+    count: 1,
+  },
+];
 const PC_BOOKING_URL =
   "https://layanangeodesiugm.github.io/peminjaman-pc-lab/";
 const WORKSTATIONS = [
@@ -3886,9 +3985,52 @@ function renderFacilities() {
               </button>`;
     }).join("");
 
+  const equipTotal = LOAN_EQUIPMENT.reduce((a, e) => a + e.count, 0);
+  const equipRows = [];
+  for (let i = 0; i < LOAN_EQUIPMENT.length; i += 3) {
+    equipRows.push(LOAN_EQUIPMENT.slice(i, i + 3));
+  }
+
   const total = WORKSTATIONS.reduce((a, w) => a + w.count, 0);
   document.getElementById("workstation-section").innerHTML = `
           <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-4 px-6 sm:px-7 py-5 border-b border-slate-100">
+                  <div class="flex items-center gap-3 min-w-0">
+                      <span class="w-10 h-10 rounded-xl bg-[#eef3f9] text-[#003366] grid place-items-center shrink-0"><i class="fa-solid fa-toolbox"></i></span>
+                      <div class="min-w-0">
+                          <h3 class="text-base font-bold text-slate-900">${esc(tx(EQUIPMENT_BOOKING.title))}</h3>
+                          <div class="text-sm text-slate-500">${esc(tx(EQUIPMENT_BOOKING.total)(equipTotal, LOAN_EQUIPMENT.length))}</div>
+                      </div>
+                  </div>
+                  <a href="${esc(EQUIPMENT_BOOKING.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary shrink-0">
+                      ${esc(tx(EQUIPMENT_BOOKING.cta))}<i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  </a>
+              </div>
+              ${equipRows
+                .map(
+                  (row, rowIdx) => `
+              <div class="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-slate-100${rowIdx ? " border-t border-slate-100" : ""}">
+                  ${row
+                    .map(
+                      (e) => `
+                      <div class="px-6 sm:px-7 py-5 flex items-center justify-between gap-4">
+                          <div class="min-w-0">
+                              <div class="text-sm font-semibold text-slate-800 leading-snug">${esc(pick(e, "name"))}</div>
+                              <div class="text-xs text-slate-400 mt-0.5 tabular">${esc(pick(e, "detail"))}</div>
+                          </div>
+                          <div class="text-right shrink-0">
+                              <div class="text-3xl font-extrabold text-[#003366] tabular leading-none">${e.count}</div>
+                              <div class="text-[11px] font-semibold text-slate-400 mt-1">${esc(tx(EQUIPMENT_BOOKING.unit))}</div>
+                          </div>
+                      </div>`,
+                    )
+                    .join("")}
+              </div>`,
+                )
+                .join("")}
+          </div>
+
+          <div class="mt-8 bg-white border border-slate-200 rounded-2xl overflow-hidden">
               <div class="flex flex-wrap items-center justify-between gap-4 px-6 sm:px-7 py-5 border-b border-slate-100">
                   <div class="flex items-center gap-3">
                       <span class="w-10 h-10 rounded-xl bg-[#eef3f9] text-[#003366] grid place-items-center"><i class="fa-solid fa-desktop"></i></span>
