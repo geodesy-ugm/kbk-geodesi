@@ -1698,6 +1698,33 @@
           break;
         }
         case "select":
+        case "portfolio":
+        case "lab": {
+          const opts =
+            f.type === "lab"
+              ? [
+                  ["", "— tanpa lab —"],
+                  ...S.labs.map((l) => [l.id, firstText(l.name)]),
+                ]
+              : f.type === "portfolio"
+                ? [
+                    ["", "— tidak terkait portofolio —"],
+                    ...(S.pfList || []).map((p) => [
+                      p.id,
+                      `${firstText(p.unit).slice(0, 70)} — ${p.lead_name || ""}`,
+                    ]),
+                  ]
+                : f.options;
+          input = el(
+            "select",
+            { class: "inp", id, disabled: readonly },
+            opts.map(([val, l]) => el("option", { value: val, text: l })),
+          );
+          input.value = v ?? "";
+          getters[f.name] = () => input.value || null;
+          wrap.append(lbl, input);
+          break;
+        }
         case "country": {
           const cur = String(v || "").toUpperCase();
           const inList = COUNTRIES.some(([code]) => code === cur);
@@ -1743,33 +1770,6 @@
             return val || null;
           };
           wrap.append(lbl, sel, custom);
-          break;
-        }
-        case "portfolio":
-        case "lab": {
-          const opts =
-            f.type === "lab"
-              ? [
-                  ["", "— tanpa lab —"],
-                  ...S.labs.map((l) => [l.id, firstText(l.name)]),
-                ]
-              : f.type === "portfolio"
-                ? [
-                    ["", "— tidak terkait portofolio —"],
-                    ...(S.pfList || []).map((p) => [
-                      p.id,
-                      `${firstText(p.unit).slice(0, 70)} — ${p.lead_name || ""}`,
-                    ]),
-                  ]
-                : f.options;
-          input = el(
-            "select",
-            { class: "inp", id, disabled: readonly },
-            opts.map(([val, l]) => el("option", { value: val, text: l })),
-          );
-          input.value = v ?? "";
-          getters[f.name] = () => input.value || null;
-          wrap.append(lbl, input);
           break;
         }
         case "icon": {
@@ -2244,13 +2244,11 @@
   async function upload(file, folder) {
     const blob = await reencode(file);
     const path = `${folder}/${crypto.randomUUID()}.webp`;
-    const { error } = await sb.storage
-      .from("media")
-      .upload(path, blob, {
-        contentType: "image/webp",
-        cacheControl: "31536000",
-        upsert: false,
-      });
+    const { error } = await sb.storage.from("media").upload(path, blob, {
+      contentType: "image/webp",
+      cacheControl: "31536000",
+      upsert: false,
+    });
     if (error) throw error;
     return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
   }
@@ -4653,14 +4651,12 @@
       const em = email.value.trim().toLowerCase();
       if (!/^[a-z0-9._%+-]+@(mail\.)?ugm\.ac\.id$/.test(em))
         return toast("Hanya email @ugm.ac.id atau @mail.ugm.ac.id.", true);
-      const { error: e } = await sb
-        .from("admins")
-        .insert({
-          email: em,
-          role: role.value,
-          name: name.value.trim() || null,
-          added_by: S.user.email,
-        });
+      const { error: e } = await sb.from("admins").insert({
+        email: em,
+        role: role.value,
+        name: name.value.trim() || null,
+        added_by: S.user.email,
+      });
       if (e) return fail(e, "Menambah admin");
       toast("Admin ditambahkan. Ia bisa login dengan akun Google tersebut.");
       go("admins");
