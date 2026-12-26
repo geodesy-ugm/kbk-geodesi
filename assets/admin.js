@@ -1441,6 +1441,7 @@
           ),
         );
     }
+    const hasSort = ent.fields.some((f) => f.name === "sort");
     main.append(
       heading(
         ent.title,
@@ -1458,6 +1459,19 @@
               },
               icon("fa-rotate"),
               "Sinkron ke Kegiatan",
+            )
+          : null,
+        hasSort && rows.length > 1
+          ? el(
+              "button",
+              {
+                class: "btn",
+                type: "button",
+                onclick: () =>
+                  renderReorder(key).catch((e) => fail(e, "Memuat urutan")),
+              },
+              icon("fa-arrows-up-down"),
+              "Atur urutan",
             )
           : null,
         el(
@@ -1545,7 +1559,288 @@
     );
     draw();
   }
+  // -------------------------------------------------------------------
+  // Atur urutan visual (tarik-lepas & tombol naik/turun)
+  // -------------------------------------------------------------------
+  async function renderReorder(key) {
+    const ent = ENT[key];
+    if (key === "people") await loadLabs();
+    const rows = await fetchAll(ent);
+    const main = shell();
 
+    // Kelompokkan entitas yang urutannya berlaku per grup
+    let groups = [["all", "Semua"]];
+    const bucket = new Map();
+    if (key === "partners") {
+      groups = [
+        ["national", "Nasional"],
+        ["international", "Internasional"],
+      ];
+      for (const [id] of groups)
+        bucket.set(
+          id,
+          rows
+            .filter((r) => r.grp === id)
+            .sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)),
+        );
+    } else if (key === "people") {
+      groups = [
+        ["chair", "Ketua KBK"],
+        ...S.labs.map((l) => [`lab:${l.id}`, firstText(l.name)]),
+      ];
+      const noLab = rows.filter((r) => r.role !== "chair" && !r.lab_id);
+      if (noLab.length) groups.push(["none", "Tanpa lab"]);
+      for (const [id] of groups) {
+        const list =
+          id === "chair"
+            ? rows.filter((r) => r.role === "chair")
+            : id === "none"
+              ? noLab
+              : rows.filter(
+                  (r) => r.role !== "chair" && String(r.lab_id) === id.slice(4),
+                );
+        bucket.set(
+          id,
+          list.sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)),
+        );
+      }
+    } else {
+      bucket.set(
+        "all",
+        [...rows].sort((a, b) => (a.sort ?? 0) - (b.sort ?? 0)),
+      );
+    }
+
+    let curGroup = groups[0][0];
+    let dirty = false;
+    let dragIdx = null;
+    const listWrap = el("div");
+    const tabs = el("div", { class: "lang-tabs mb-5" });
+    const saveBtn = el(
+      "button",
+      {
+        class: "btn btn-primary",
+        type: "button",
+        disabled: true,
+        onclick: saveOrder,
+      },
+      icon("fa-floppy-disk"),
+      "Simpan urutan",
+    );
+    const backBtn = el(
+      "button",
+      {
+        class: "btn",
+        type: "button",
+        onclick: () => {
+          if (
+            dirty &&
+            !confirm("Perubahan urutan belum disimpan. Tetap kembali?")
+          )
+            return;
+          go(key);
+        },
+      },
+      icon("fa-arrow-left"),
+      "Kembali",
+    );
+
+    const ROLE_TXT = {
+      chair: "Ketua KBK",
+      head: "Kepala lab",
+      member: "Anggota",
+    };
+    const labelOf = (r) =>
+      firstText(r.title || r.unit || r.name || r.full_name);
+    const subOf = (r) => {
+      if (key === "partners")
+        return [r.full_name, r.location_label].filter(Boolean).join(" · ");
+      if (key === "people") return ROLE_TXT[r.role] || "";
+      if (key === "portfolios") return r.lead_name || "";
+      if (key === "labs") return firstText(r.area) || "";
+      return "";
+    };
+
+    function move(list, from, to) {
+      if (from === to || to < 0 || to >= list.length) return;
+      const [item] = list.splice(from, 1);
+      list.splice(to, 0, item);
+      dirty = true;
+      saveBtn.disabled = false;
+      draw();
+    }
+
+    function drawTabs() {
+      clear(tabs);
+      if (groups.length <= 1) return;
+      for (const [id, label] of groups) {
+        const n = (bucket.get(id) || []).length;
+        tabs.append(
+          el(
+            "button",
+            {
+              type: "button",
+              class: id === curGroup ? "on" : "",
+              onclick: () => {
+                curGroup = id;
+                drawTabs();
+                draw();
+              },
+            },
+            `${label} (${n})`,
+          ),
+        );
+      }
+    }
+
+    function draw() {
+      clear(listWrap);
+      const list = bucket.get(curGroup) || [];
+      if (!list.length) {
+        listWrap.append(
+          el("div", {
+            class: "card p-8 text-center text-sm text-slate-400",
+            text: "Belum ada data pada kelompok ini.",
+          }),
+        );
+        return;
+      }
+      const ol = el("ol", { class: "space-y-2" });
+      list.forEach((r, i) => {
+        const li = el(
+          "li",
+          {
+            class:
+              "flex items-center gap-3 p-3 rounded-xl border border-slate-200",
+            draggable: "true",
+            style: "cursor:grab;background:#fff",
+            ondragstart: (e) => {
+              dragIdx = i;
+              li.style.opacity = "0.45";
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData("text/plain", String(i));
+            },
+            ondragend: () => {
+              dragIdx = null;
+              li.style.opacity = "";
+            },
+            ondragover: (e) => {
+              e.preventDefault();
+              e.dataTransfer.dropEffect = "move";
+              if (dragIdx !== null && dragIdx !== i)
+                li.style.borderColor = "#003366";
+            },
+            ondragleave: () => {
+              li.style.borderColor = "";
+            },
+            ondrop: (e) => {
+              e.preventDefault();
+              li.style.borderColor = "";
+              if (dragIdx !== null && dragIdx !== i) move(list, dragIdx, i);
+              dragIdx = null;
+            },
+          },
+          el(
+            "span",
+            { class: "text-slate-400", title: "Tarik untuk memindahkan" },
+            icon("fa-grip-vertical"),
+          ),
+          el("span", {
+            class: "text-xs font-bold text-[#F2A900] w-6",
+            text: String(i + 1).padStart(2, "0"),
+          }),
+          el(
+            "div",
+            { class: "flex-1 min-w-0" },
+            el("div", {
+              class: "text-sm font-semibold text-slate-900 truncate",
+              text: labelOf(r),
+            }),
+            subOf(r)
+              ? el("div", {
+                  class: "text-xs text-slate-500 truncate",
+                  text: subOf(r),
+                })
+              : null,
+          ),
+          r.published
+            ? el("span", { class: "badge badge-green", text: "Tayang" })
+            : el("span", { class: "badge", text: "Draf" }),
+          el(
+            "button",
+            {
+              class: "btn btn-sm",
+              type: "button",
+              disabled: i === 0,
+              "aria-label": "Naik",
+              onclick: () => move(list, i, i - 1),
+            },
+            icon("fa-arrow-up"),
+          ),
+          el(
+            "button",
+            {
+              class: "btn btn-sm",
+              type: "button",
+              disabled: i === list.length - 1,
+              "aria-label": "Turun",
+              onclick: () => move(list, i, i + 1),
+            },
+            icon("fa-arrow-down"),
+          ),
+        );
+        ol.append(li);
+      });
+      listWrap.append(el("div", { class: "card p-5" }, ol));
+    }
+
+    async function saveOrder() {
+      saveBtn.disabled = true;
+      let saved = 0;
+      let failed = 0;
+      for (const list of bucket.values()) {
+        for (let i = 0; i < list.length; i++) {
+          const r = list[i];
+          const nextSort = i + 1;
+          if (r.sort === nextSort) continue;
+          const { data: d, error } = await sb
+            .from(ent.table)
+            .update({ sort: nextSort })
+            .eq("id", r.id)
+            .select("id");
+          if (error || !d.length) failed++;
+          else {
+            r.sort = nextSort;
+            saved++;
+          }
+        }
+      }
+      dirty = failed > 0;
+      saveBtn.disabled = !dirty;
+      toast(
+        failed
+          ? `${saved} tersimpan, ${failed} gagal. Coba simpan ulang.`
+          : saved
+            ? `Urutan ${saved} data tersimpan.`
+            : "Tidak ada perubahan urutan.",
+        !!failed,
+      );
+      draw();
+    }
+
+    main.append(
+      heading(
+        `Atur urutan ${ent.title.toLowerCase()}`,
+        "Tarik baris atau tekan panah naik/turun untuk mengubah urutan tampil di website, lalu tekan Simpan urutan.",
+        backBtn,
+        saveBtn,
+      ),
+      groups.length > 1 ? tabs : null,
+      listWrap,
+    );
+    drawTabs();
+    draw();
+  }
   // -------------------------------------------------------------------
   // Form generik
   // -------------------------------------------------------------------
@@ -1564,6 +1859,14 @@
     const data = structuredClone(row || {});
     for (const f of ent.fields)
       if (isNew && f.default !== undefined) data[f.name] = f.default;
+    if (isNew && ent.fields.some((f) => f.name === "sort")) {
+      const { data: last } = await sb
+        .from(ent.table)
+        .select("sort")
+        .order("sort", { ascending: false })
+        .limit(1);
+      data.sort = (last?.[0]?.sort ?? 0) + 1;
+    }
     let priv = {};
     if (ent.private && !isNew) {
       const { data: p, error } = await sb
