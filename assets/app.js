@@ -991,7 +991,12 @@ const TABS = [
   },
   {
     id: "project",
-    label: { id: "Proyek", en: "Projects", zh: "项目", ja: "プロジェクト" },
+    label: {
+      id: "Kolaborasi",
+      en: "Collaboration",
+      zh: "合作",
+      ja: "共同作業",
+    },
   },
   {
     id: "research",
@@ -1044,12 +1049,12 @@ const DATA_TABS = ["project", "research", "pengabdian"];
 const TAB_BANNERS = {
   home: { id: "Beranda", en: "Home", desc_id: "", desc_en: "" },
   project: {
-    id: "Proyek Penelitian",
-    en: "Research Projects",
+    id: "Kolaborasi Penelitian",
+    en: "Research Collaborations",
     desc_id:
-      "Proyek penelitian geospasial: pemantauan deformasi, pemetaan pesisir dan hidrografi, serta infrastruktur referensi.",
+      "Kolaborasi penelitian geospasial: pemantauan deformasi, pemetaan pesisir dan hidrografi, serta infrastruktur referensi.",
     desc_en:
-      "Geospatial research projects in deformation monitoring, coastal and hydrographic mapping, and reference infrastructure.",
+      "Geospatial research collaborations in deformation monitoring, coastal and hydrographic mapping, and reference infrastructure.",
   },
   research: {
     id: "Riset & Publikasi",
@@ -1091,7 +1096,7 @@ const I18N = {
     internasional: "Internasional",
     highlight: "Highlight",
     archive: {
-      project: "Arsip Proyek",
+      project: "Arsip Kolaborasi",
       research: "Arsip Riset & Publikasi",
       pengabdian: "Arsip Pengabdian Masyarakat",
     },
@@ -1101,7 +1106,7 @@ const I18N = {
     detail: "Selengkapnya",
     empty: "Belum ada data untuk kategori ini.",
     stats: {
-      project: "Proyek",
+      project: "Kolaborasi",
       research: "Publikasi",
       pengabdian: "Pengabdian",
       partners: "Mitra",
@@ -1156,7 +1161,7 @@ const I18N = {
     internasional: "International",
     highlight: "Highlight",
     archive: {
-      project: "Project Archive",
+      project: "Collaborations Archive",
       research: "Research & Publication Archive",
       pengabdian: "Community Service Archive",
     },
@@ -1166,7 +1171,7 @@ const I18N = {
     detail: "Read more",
     empty: "No entries in this category yet.",
     stats: {
-      project: "Projects",
+      project: "Collaborations",
       research: "Publications",
       pengabdian: "Service",
       partners: "Partners",
@@ -1226,7 +1231,7 @@ const I18N_ZH = {
   internasional: "国际",
   highlight: "精选",
   archive: {
-    project: "项目档案",
+    project: "合作档案",
     research: "研究与出版物档案",
     pengabdian: "社会服务档案",
   },
@@ -1236,7 +1241,7 @@ const I18N_ZH = {
   detail: "查看更多",
   empty: "该类别暂无数据。",
   stats: {
-    project: "项目",
+    project: "合作",
     research: "出版物",
     pengabdian: "社会服务",
     partners: "合作伙伴",
@@ -1292,7 +1297,7 @@ const I18N_JA = {
   internasional: "国際",
   highlight: "ハイライト",
   archive: {
-    project: "プロジェクト一覧",
+    project: "共同作業一覧",
     research: "研究・出版物一覧",
     pengabdian: "社会貢献活動一覧",
   },
@@ -1302,7 +1307,7 @@ const I18N_JA = {
   detail: "もっと見る",
   empty: "このカテゴリにはまだデータがありません。",
   stats: {
-    project: "プロジェクト",
+    project: "共同作業",
     research: "出版物",
     pengabdian: "社会貢献",
     partners: "パートナー",
@@ -1368,7 +1373,7 @@ const I18N_NEW = {
     portfolio: {
       lead: "Penanggung jawab",
       theme: "Tema kepakaran & SDM",
-      projects: "Proyek",
+      projects: "Kolaborasi",
       outputs: "Luaran terpilih",
       facilities: "Laboratorium & alat",
       partners: "Mitra & lokasi",
@@ -1403,7 +1408,7 @@ const I18N_NEW = {
     portfolio: {
       lead: "Lead",
       theme: "Expertise & team",
-      projects: "Projects",
+      projects: "Collaborations",
       outputs: "Selected outputs",
       facilities: "Laboratory & equipment",
       partners: "Partners & sites",
@@ -1437,7 +1442,7 @@ const I18N_NEW = {
     portfolio: {
       lead: "负责人",
       theme: "专业方向与团队",
-      projects: "项目",
+      projects: "合作",
       outputs: "代表性成果",
       facilities: "实验室与设备",
       partners: "合作伙伴与地点",
@@ -1471,7 +1476,7 @@ const I18N_NEW = {
     portfolio: {
       lead: "代表者",
       theme: "専門分野・チーム",
-      projects: "プロジェクト",
+      projects: "共同作業",
       outputs: "主な成果",
       facilities: "研究室・機器",
       partners: "パートナー・実施地",
@@ -1505,7 +1510,7 @@ for (const l of LANGS) Object.assign(I18N[l], I18N_NEW[l] || {});
 const I18N_BENTO = {
   id: {
     search: "Cari",
-    searchPh: "Cari riset, proyek, dosen, alat, mitra…",
+    searchPh: "Cari riset, kolaborasi, dosen, alat, mitra…",
     searchHero: "Cari riset, dosen, atau alat…",
     sAll: "Semua",
     sPeople: "Dosen",
@@ -1542,7 +1547,8 @@ const I18N_BENTO = {
   },
   en: {
     search: "Search",
-    searchPh: "Search research, projects, lecturers, equipment, partners…",
+    searchPh:
+      "Search research, collaborations, lecturers, equipment, partners…",
     searchHero: "Search research, lecturers, or equipment…",
     sAll: "All",
     sPeople: "Lecturers",
@@ -1579,7 +1585,7 @@ const I18N_BENTO = {
   },
   zh: {
     search: "搜索",
-    searchPh: "搜索研究、项目、教师、设备、合作伙伴…",
+    searchPh: "搜索研究、合作、教师、设备、合作伙伴…",
     searchHero: "搜索研究、教师或设备…",
     sAll: "全部",
     sPeople: "教师",
@@ -1615,7 +1621,7 @@ const I18N_BENTO = {
   },
   ja: {
     search: "検索",
-    searchPh: "研究、プロジェクト、教員、機器、パートナーを検索…",
+    searchPh: "研究、共同研究、教員、機器、パートナーを検索…",
     searchHero: "研究・教員・機器を検索…",
     sAll: "すべて",
     sPeople: "教員",
@@ -1697,11 +1703,11 @@ const T = () => I18N[state.lang] || I18N.id;
 for (const [tab, v] of Object.entries({
   home: { zh: "首页", ja: "ホーム" },
   project: {
-    zh: "研究项目",
-    ja: "研究プロジェクト",
-    desc_zh: "地理空间研究项目：形变监测、海岸与水文测绘以及参考基础设施。",
+    zh: "合作研究",
+    ja: "共同研究",
+    desc_zh: "地理空间合作研究：形变监测、海岸与水文测绘以及参考基础设施。",
     desc_ja:
-      "変形モニタリング、沿岸・水路マッピング、基準インフラに関する地理空間研究プロジェクト。",
+      "変形モニタリング、沿岸・水路マッピング、基準インフラに関する地理空間分野の共同研究。",
   },
   research: {
     zh: "研究与出版物",
@@ -1722,15 +1728,15 @@ for (const [tab, v] of Object.entries({
     zh: "研究组合",
     ja: "研究ポートフォリオ",
     desc_zh:
-      "KBK Geodesi 研究团队 2022–2026 年概况：专业主题、项目、成果、合作伙伴与影响。",
+      "KBK Geodesi 研究团队 2022–2026 年概况：专业主题、合作、成果、合作伙伴与影响。",
     desc_ja:
-      "KBK Geodesi研究グループのポートフォリオ（2022〜2026年）：専門テーマ、プロジェクト、成果、パートナー、インパクト。",
+      "KBK Geodesi研究グループのポートフォリオ（2022〜2026年）：専門テーマ、共同研究、成果、パートナー、インパクト。",
     id: "Portofolio Riset",
     en: "Research Portfolio",
     desc_id:
-      "Peta portofolio grup riset KBK Geodesi 2022–2026: tema kepakaran, proyek, luaran, mitra, dan dampak.",
+      "Peta portofolio grup riset KBK Geodesi 2022–2026: tema kepakaran, kolaborasi, luaran, mitra, dan dampak.",
     desc_en:
-      "Research group portfolio of KBK Geodesi, 2022–2026: expertise themes, projects, outputs, partners, and impact.",
+      "Research group portfolio of KBK Geodesi, 2022–2026: expertise themes, collaboration, outputs, partners, and impact.",
   },
   profile: {
     zh: "简介与合作伙伴",
@@ -3030,7 +3036,12 @@ function slideHighlight(tab, step) {
 //     bidang keahlian, kegiatan terbaru, mitra)
 // =====================================================================
 const CATEGORY_LABEL = {
-  project: { id: "Proyek", en: "Project", zh: "项目", ja: "プロジェクト" },
+  project: {
+    id: "Kolaborasi",
+    en: "Collaboration",
+    zh: "合作",
+    ja: "共同作業",
+  },
   research: { id: "Publikasi", en: "Publication", zh: "出版物", ja: "出版物" },
   pengabdian: {
     id: "Pengabdian",
@@ -3789,7 +3800,10 @@ const REGION_ALL = {
 // Internasional: kode negara; jika kosong, teks setelah koma terakhir.
 function regionOf(p) {
   if (groupOf(p) === "international" && p.country) return p.country;
-  const last = String(p.locationLabel || "").split(",").pop().trim();
+  const last = String(p.locationLabel || "")
+    .split(",")
+    .pop()
+    .trim();
   if (groupOf(p) === "international") return last;
   if (/jakarta/i.test(last)) return "DKI Jakarta";
   if (/yogyakarta/i.test(last)) return "DI Yogyakarta";
@@ -4648,10 +4662,7 @@ function renderMapControls() {
     world: v.world,
     indonesia: v.indonesia,
   };
-  document.getElementById("map-views").innerHTML = [
-    "world",
-    "indonesia",
-  ]
+  document.getElementById("map-views").innerHTML = ["world", "indonesia"]
     .map(
       (n) =>
         `<button type="button" data-mapview="${n}" class="${MAP.view === n ? "active" : ""}">${esc(labels[n])}</button>`,

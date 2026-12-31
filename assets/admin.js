@@ -194,7 +194,7 @@
   // Definisi entitas (form generik)
   // -------------------------------------------------------------------
   const CATS = [
-    ["project", "Proyek"],
+    ["project", "Kolaborasi (Proyek)"],
     ["research", "Riset & Publikasi"],
     ["pengabdian", "Pengabdian"],
   ];
@@ -261,7 +261,7 @@
       table: "activities",
       title: "Kegiatan",
       icon: "fa-list-check",
-      desc: "Proyek, riset & publikasi, serta pengabdian masyarakat.",
+      desc: "Kolaborasi (Proyek), riset & publikasi, serta pengabdian masyarakat.",
       order: [
         ["year", false],
         ["updated_at", false],
@@ -439,7 +439,7 @@
         },
         {
           name: "projects",
-          label: "Proyek (TANPA nilai dana) — satu per baris",
+          label: "Kolaborasi (Proyek), TANPA nilai dana — satu per baris",
           type: "i18n-long",
           max: 6000,
         },
@@ -2274,7 +2274,7 @@
               class: "btn",
               type: "button",
               title:
-                "Tambah/perbarui Proyek, Riset & Publikasi, dan Pengabdian dari baris Proyek & Luaran portofolio ini (simpan dulu perubahan Anda)",
+                "Tambah/perbarui Kolaborasi (Proyek), Riset & Publikasi, dan Pengabdian dari baris Kolaborasi (Proyek) & Luaran portofolio ini (simpan dulu perubahan Anda)",
               onclick: () => {
                 S.syncSlug = row.slug;
                 go("pfsync");
@@ -3452,7 +3452,7 @@
   const SHEETS = [
     [
       "project",
-      "Proyek",
+      "Kolaborasi (Proyek)",
       "https://docs.google.com/spreadsheets/d/e/2PACX-1vTsCtGSYO95FZmP7jFUWERQszcwwTDpdKH2zFnQU2J1zVobRzn2ilcMAsEqRH3gfnOeH14u6hJo_tpl/pub?gid=1507634450&single=true&output=csv",
     ],
     [
@@ -3543,6 +3543,7 @@
           "judul publikasi",
           "judul",
           "title",
+          "nama kolaborasi",
           "nama proyek",
           "kegiatan",
           "nama kegiatan",
@@ -3752,7 +3753,7 @@
   const PF_PENGABDIAN_LINE =
     /^(pelatihan|diseminasi|tenaga ahli|sosialisasi|penyuluhan|pendampingan|workshop|webinar|kuliah tamu|narasumber|bimbingan teknis|bimtek|pengabdian|pkm)\b/i;
   const PF_COLS = {
-    projects: "Proyek",
+    projects: "Kolaborasi (Proyek)",
     outputs: "Luaran",
     outcomes: "Capaian",
     synergy: "Sinergi",
@@ -4189,7 +4190,7 @@
             el("td", {
               colspan: 6,
               class: "text-center text-slate-400 py-10",
-              text: "Tidak ada baris Proyek/Luaran di portofolio ini.",
+              text: "Tidak ada baris Kolaborasi (Proyek) atau Luaran di portofolio ini.",
             }),
           ),
         );
@@ -4206,7 +4207,7 @@
             c.action !== "orphan" &&
             c.category === v,
         ).length;
-      summary.textContent = `Dicentang: ${cat("project")} Proyek · ${cat("research")} Riset & Publikasi · ${cat("pengabdian")} Pengabdian — ${k("insert")} baru · ${k("update")} perlu diperbarui · ${k("link")} sudah ada · ${k("none")} sudah sinkron${k("orphan") ? ` · ${k("orphan")} tidak ada lagi` : ""} — ${n} dicentang`;
+      summary.textContent = `Dicentang: ${cat("project")} Kolaborasi (Proyek) · ${cat("research")} Riset & Publikasi · ${cat("pengabdian")} Pengabdian — ${k("insert")} baru · ${k("update")} perlu diperbarui · ${k("link")} sudah ada · ${k("none")} sudah sinkron${k("orphan") ? ` · ${k("orphan")} tidak ada lagi` : ""} — ${n} dicentang`;
       saveBtn.disabled = !n;
     }
 
@@ -4331,7 +4332,7 @@
     main.append(
       heading(
         "Sinkron dari portofolio",
-        "Membaca kolom Proyek, Luaran, Capaian, dan Sinergi setiap portofolio (satu baris = satu kegiatan), lalu menambah atau memperbarui daftar Proyek, Riset & Publikasi, dan Pengabdian. Kolom INTERNAL tidak dibaca.",
+        "Membaca kolom Kolaborasi (Proyek), Luaran, Capaian, dan Sinergi setiap portofolio (satu baris = satu kegiatan), lalu menambah atau memperbarui daftar Kolaborasi (Proyek), Riset & Publikasi, dan Pengabdian. Kolom INTERNAL tidak dibaca.",
         saveBtn,
       ),
       el(
@@ -4360,7 +4361,7 @@
       ),
       el("p", {
         class: "help mb-4",
-        text: "Kategori ditebak otomatis: hibah/skema riset → Riset & Publikasi; pekerjaan untuk instansi/industri → Proyek; pelatihan, diseminasi, tenaga ahli, sosialisasi → Pengabdian. Periksa kategori, skala, dan tahun sebelum menyimpan. Baris luaran yang bukan publikasi (mis. jumlah artikel, prototipe) tidak dicentang. Judul yang sama tidak diduplikasi: bila sudah ada di Kegiatan, cukup ditautkan ke portofolio.",
+        text: "Kategori ditebak otomatis: hibah/skema riset → Riset & Publikasi; pekerjaan untuk instansi/industri → Kolaborasi (Proyek); pelatihan, diseminasi, tenaga ahli, sosialisasi → Pengabdian. Periksa kategori, skala, dan tahun sebelum menyimpan. Baris luaran yang bukan publikasi (mis. jumlah artikel, prototipe) tidak dicentang. Judul yang sama tidak diduplikasi: bila sudah ada di Kegiatan, cukup ditautkan ke portofolio.",
       }),
       el(
         "div",
@@ -4396,7 +4397,7 @@
   // -------------------------------------------------------------------
   const PAGE_LABEL = {
     home: "Beranda",
-    project: "Proyek",
+    project: "Kolaborasi (Proyek)",
     research: "Riset & Publikasi",
     pengabdian: "Pengabdian",
     portofolio: "Portofolio",
